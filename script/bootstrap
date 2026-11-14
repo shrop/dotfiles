@@ -173,7 +173,6 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install ssh-copy-id
   $which brew install the_silver_searcher
   $which brew install tailscale
-  $which brew install thaw
   $which brew install tig
   $which brew install tmux
   $which brew install tmuxinator
