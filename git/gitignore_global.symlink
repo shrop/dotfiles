@@ -297,3 +297,5 @@ netlify.toml
 
 # DDEV
 .ddev
+
+**/.claude/settings.local.json

@@ -139,6 +139,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install docker
   $which brew install dos2unix
   $which brew install ddev/ddev/ddev
+  $which brew install --cask dbeaver-community
   $which brew install ffmpeg
   $which brew install fzf
   $which brew install gh
@@ -152,6 +153,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install inetutils
   $which brew install jo
   $which brew install jq
+  $which brew install lftp
   $which brew install mariadb
   $which brew install mkcert nss
   $which brew install mosh
@@ -171,6 +173,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install schpet/tap/linear
   $which brew install shellcheck
   $which brew install ssh-copy-id
+  $which brew install sqlcmd
   $which brew install the_silver_searcher
   $which brew install tailscale
   $which brew install tig

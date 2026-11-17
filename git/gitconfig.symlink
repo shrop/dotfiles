@@ -1,6 +1,6 @@
 [user]
         name = Mark Shropshire
-	email = mdshrops@shropnet.net
+	email = shrop@focalgroove.com
 [core]
         excludesfile = ~/.gitignore_global
         filemode = false
