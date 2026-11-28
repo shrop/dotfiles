@@ -132,37 +132,60 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew upgrade
   $which brew tap dart-lang/dart
   $which brew tap netlify/netlifyctl
+  $which brew install --cask 1password
   $which brew install 1password-cli
+  $which brew install --cask android-studio
   $which brew install ansible
+  $which brew install --cask antigravity
   $which brew install awscli
+  $which brew install --cask cardhop
+  $which brew install --cask chatgpt
   $which brew install clamav
+  $which brew install --cask claude
+  $which brew install --cask cleanshot
   $which brew install ctags
+  $which brew install --cask cursor
   $which brew install dart
   $which brew install deno
+  $which brew install --cask devonthink
+  $which brew install --cask discord
   $which brew install docker
   $which brew install dos2unix
   $which brew install ddev/ddev/ddev
   $which brew install --cask dbeaver-community
+  $which brew install --cask fantastical
   $which brew install ffmpeg
+  $which brew install --cask figma
   $which brew install fzf
   $which brew install gh
   $which brew install git
   $which brew install gemini-cli
   $which brew install go
+  $which brew install --cask google-chrome
   $which brew install gpatch
+  $which brew install --cask granola
+  $which brew install --cask hazel
   $which brew install htop
   $which brew install httpie
   $which brew install httrack
+  $which brew install --cask imageoptim
   $which brew install inetutils
+  $which brew install --cask istat-menus
+  $which brew install --cask iterm2
   $which brew install jo
   $which brew install jq
   $which brew install lftp
+  $which brew install --cask linear
+  $which brew install --cask lm-studio
   $which brew install mariadb
   $which brew install mkcert nss
   $which brew install mosh
   $which brew install netlifyctl
   $which brew install nmap
+  $which brew install --cask omnifocus
+  $which brew install --cask open-design
   $which brew install openjdk
+  $which brew install --cask openmtp
   $which brew install openssh
   $which brew install orbstack
   $which brew install pantheon-systems/external/terminus
@@ -177,6 +200,8 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install postgresql@14
   $which brew install pv
   $which brew install pygments
+  $which brew install --cask rapidapi
+  $which brew install --cask raycast
   $which brew install reattach-to-user-namespace
   $which brew install redis
   $which brew install sass/sass/sass
@@ -186,13 +211,16 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install sqlcmd
   $which brew install --cask switchbar
   $which brew install the_silver_searcher
+  $which brew install --cask thebrowsercompany-dia
   $which brew install tailscale
   $which brew install tig
+  $which brew install --cask transmit
   $which brew install tmux
   $which brew install tmuxinator
   $which brew install tree
   $which brew install --cask vercel
   $which brew install vim
+  $which brew install --cask viscosity
   $which brew install watch
   $which brew install watchman
   $which brew install wget
