@@ -126,6 +126,9 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
 
   # CLI installs.
   $which brew update
+  # Trust Terminus before upgrade. Homebrew skips untrusted third-party formulae.
+  $which brew tap pantheon-systems/external
+  $which brew trust --formula pantheon-systems/external/terminus
   $which brew upgrade
   $which brew tap dart-lang/dart
   $which brew tap netlify/netlifyctl
@@ -160,8 +163,14 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install netlifyctl
   $which brew install nmap
   $which brew install openjdk
+  $which brew install openssh
   $which brew install orbstack
   $which brew install pantheon-systems/external/terminus
+  # Terminus 4.x runs on PHP 8.2 through 8.5 and exits on 8.6+.
+  # Homebrew's unversioned php formula tracks the latest stable, which is 8.6
+  # as of November 2026, so Terminus will not run until this is pinned to php@8.5.
+  # Switch back to unversioned php when a Terminus release allows 8.6.
+  # Do not set TERMINUS_ALLOW_UNSUPPORTED_NEWER_PHP.
   $which brew install php
   $which brew install upsun/tap/platformsh-cli
   $which brew install pnpm
@@ -182,6 +191,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install tmux
   $which brew install tmuxinator
   $which brew install tree
+  $which brew install --cask vercel
   $which brew install vim
   $which brew install watch
   $which brew install watchman
@@ -302,7 +312,10 @@ npm install -g @openai/codex
 npm install -g firebase-tools
 npm install -g lighthouse
 npm install -g static-marks
-npm install -g vercel
+# macOS installs the native Vercel CLI cask above. Other platforms use npm.
+if [ "$(uname)" != "Darwin" ]; then
+  npm install -g vercel
+fi
 npm install -g yarn --force
 
 # Install Composer.
