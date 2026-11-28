@@ -127,11 +127,12 @@ fi
 export PATH=$PATH:$GOPATH/bin
 export PATH=$PATH:$GOROOT/bin
 
-# Homebrew's current stable PHP. `php` follows the latest stable on upgrade.
-export PATH="/usr/local/opt/php/bin:$PATH"
-export PATH="/usr/local/opt/php/sbin:$PATH"
-export PATH="/opt/homebrew/opt/php/bin:$PATH"
-export PATH="/opt/homebrew/opt/php/sbin:$PATH"
+# Pin CLI PHP to 8.4. Homebrew's unversioned `php` formula tracks the latest
+# stable (8.6 as of November 2026). Terminus 4.x supports PHP 8.2–8.5 only.
+# 8.4 also covers Drupal 10.6 and Drupal 11. Pantheon and DDEV pick the PHP
+# version for each site; this binary is only the host CLI.
+export PATH="/opt/homebrew/opt/php@8.4/bin:$PATH"
+export PATH="/opt/homebrew/opt/php@8.4/sbin:$PATH"
 
 # Brew paths.
 export PATH="/usr/local/sbin:$PATH"

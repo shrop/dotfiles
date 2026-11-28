@@ -203,10 +203,10 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install pantheon-systems/external/terminus
   # Terminus 4.x runs on PHP 8.2 through 8.5 and exits on 8.6+.
   # Homebrew's unversioned php formula tracks the latest stable, which is 8.6
-  # as of November 2026, so Terminus will not run until this is pinned to php@8.5.
-  # Switch back to unversioned php when a Terminus release allows 8.6.
+  # as of November 2026. php@8.4 stays inside that range and covers Drupal 10.6
+  # and Drupal 11. Switch back to unversioned php when Terminus allows 8.6.
   # Do not set TERMINUS_ALLOW_UNSUPPORTED_NEWER_PHP.
-  $which brew install php
+  $which brew install php@8.4
   $which brew install upsun/tap/upsun-cli
   $which brew install pnpm
   $which brew install postgresql@14
