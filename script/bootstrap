@@ -162,8 +162,9 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install openjdk
   $which brew install orbstack
   $which brew install pantheon-systems/external/terminus
-  $which brew install php@8.2
-  $which brew install platformsh/tap/platformsh-cli
+  $which brew install php
+  $which brew install upsun/tap/platformsh-cli
+  $which brew install pnpm
   $which brew install postgresql@14
   $which brew install pv
   $which brew install pygments
@@ -174,6 +175,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install shellcheck
   $which brew install ssh-copy-id
   $which brew install sqlcmd
+  $which brew install --cask switchbar
   $which brew install the_silver_searcher
   $which brew install tailscale
   $which brew install tig

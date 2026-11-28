@@ -127,11 +127,11 @@ fi
 export PATH=$PATH:$GOPATH/bin
 export PATH=$PATH:$GOROOT/bin
 
-# Brew PHP binary added to paths.
-export PATH="/usr/local/opt/php@8.2/bin:$PATH"
-export PATH="/usr/local/opt/php@8.2/sbin:$PATH"
-export PATH="/opt/homebrew/opt/php@8.2/bin:$PATH"
-export PATH="/opt/homebrew/opt/php@8.2/sbin:$PATH"
+# Homebrew's current stable PHP. `php` follows the latest stable on upgrade.
+export PATH="/usr/local/opt/php/bin:$PATH"
+export PATH="/usr/local/opt/php/sbin:$PATH"
+export PATH="/opt/homebrew/opt/php/bin:$PATH"
+export PATH="/opt/homebrew/opt/php/sbin:$PATH"
 
 # Brew paths.
 export PATH="/usr/local/sbin:$PATH"
