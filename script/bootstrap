@@ -126,12 +126,24 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
 
   # CLI installs.
   $which brew update
-  # Trust Terminus before upgrade. Homebrew skips untrusted third-party formulae.
+  # Trust third-party formulae before upgrade/install. Homebrew refuses untrusted taps.
   $which brew tap pantheon-systems/external
-  $which brew trust --formula pantheon-systems/external/terminus
-  $which brew upgrade
   $which brew tap dart-lang/dart
   $which brew tap netlify/netlifyctl
+  $which brew tap upsun/tap
+  # platformsh/tap migrated its formulae to upsun/tap. The leftover tap
+  # has no formulae and Homebrew warns until it is removed.
+  if $which brew tap | grep -qx 'platformsh/tap'; then
+    $which brew untap platformsh/tap
+  fi
+  $which brew trust --formula pantheon-systems/external/terminus
+  $which brew trust --formula dart-lang/dart/dart
+  $which brew trust --formula netlify/netlifyctl/netlifyctl
+  $which brew trust --formula ddev/ddev/ddev
+  $which brew trust --formula upsun/tap/upsun-cli
+  $which brew trust --formula sass/sass/sass
+  $which brew trust --formula schpet/tap/linear
+  $which brew upgrade
   $which brew install --cask 1password
   $which brew install 1password-cli
   $which brew install --cask android-studio
@@ -195,7 +207,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   # Switch back to unversioned php when a Terminus release allows 8.6.
   # Do not set TERMINUS_ALLOW_UNSUPPORTED_NEWER_PHP.
   $which brew install php
-  $which brew install upsun/tap/platformsh-cli
+  $which brew install upsun/tap/upsun-cli
   $which brew install pnpm
   $which brew install postgresql@14
   $which brew install pv
@@ -229,8 +241,8 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   # Install rbenv and Ruby.
   $which brew install rbenv ruby-build
   rbenv init
-  rbenv install 3.3.4
-  rbenv global 3.3.4
+  rbenv install --skip-existing 3.4.13
+  rbenv global 3.4.13
   gem install cocoapods xcodeproj
   ruby -e "require 'xcodeproj'; puts Xcodeproj::VERSION"
   
