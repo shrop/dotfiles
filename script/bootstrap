@@ -333,18 +333,34 @@ if [ ! -d ~/.dotfiles/bin/sack ]; then
 fi
 
 # Install nvm and global node.
+# Node 26 is the Active LTS. `nvm install 26` resolves to the newest 26.x
+# even when an older 26.x is already installed. Other nvm-managed versions are
+# removed afterward so old majors and patch installs do not accumulate.
+# The system Node is not an nvm install and is left alone.
 if [ ! -d "$HOME/.nvm" ]; then
-  mkdir -p $HOME/.nvm
+  mkdir -p "$HOME/.nvm"
 fi
 curl -o- https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-nvm install 22
-nvm alias default 22
-nvm use 22
+previous="$(nvm current 2>/dev/null || true)"
+nvm install 26
+nvm alias default 26
+nvm use 26
+installed="$(nvm current)"
+if [ -n "$previous" ] && [ "$previous" != "none" ] && [ "$previous" != "system" ] && [ "$previous" != "$installed" ]; then
+  nvm reinstall-packages "$previous" || true
+fi
 # Keep npm as bundled with this Node install; self-updating npm here can break nvm-managed installs.
 npm --version
+for version_dir in "$NVM_DIR"/versions/node/*; do
+  [ -d "$version_dir" ] || continue
+  version="$(basename "$version_dir")"
+  if [ "$version" != "$installed" ]; then
+    nvm uninstall "$version"
+  fi
+done
 
 # Install npm packags.
 npm install -g @anthropic-ai/claude-code
