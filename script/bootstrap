@@ -154,6 +154,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install --cask chatgpt
   $which brew install clamav
   $which brew install --cask claude
+  $which brew install --cask claude-duet
   $which brew install --cask cleanshot
   $which brew install ctags
   $which brew install --cask cursor
