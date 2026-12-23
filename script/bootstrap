@@ -178,6 +178,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install gpatch
   $which brew install --cask granola
   $which brew install --cask hazel
+  $which brew install --cask hermes-desktop
   $which brew install htop
   $which brew install httpie
   $which brew install httrack
