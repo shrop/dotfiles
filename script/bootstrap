@@ -227,6 +227,7 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install the_silver_searcher
   $which brew install --cask thebrowsercompany-dia
   $which brew install tailscale
+  $which brew install --cask tailscale-app
   $which brew install tig
   $which brew install --cask transmit
   $which brew install tmux
