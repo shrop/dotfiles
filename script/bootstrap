@@ -186,6 +186,8 @@ if [ $(uname) == "Darwin" ] && [ $(uname -p) == "arm" ]; then
   $which brew install inetutils
   $which brew install --cask istat-menus
   $which brew install --cask iterm2
+  # --adopt takes over a manually installed copy instead of failing on it.
+  $which brew install --cask --adopt itermbrowserplugin
   $which brew install jo
   $which brew install jq
   $which brew install lftp
